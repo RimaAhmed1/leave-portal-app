@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Leave Portal | Login</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6d5dfc;
+            --primary-dark: #5141df;
+            --text: #1c2030;
+            --muted: #7c8091;
+        }
+
+        body {
+            min-height: 100vh;
+
+            font-family:
+                    Inter,
+                    "Segoe UI",
+                    Arial,
+                    sans-serif;
+
+            color: var(--text);
+
+            background:
+                    radial-gradient(
+                            circle at 15% 15%,
+                            rgba(122, 104, 255, 0.22),
+                            transparent 28%
+                    ),
+                    radial-gradient(
+                            circle at 90% 85%,
+                            rgba(109, 93, 252, 0.14),
+                            transparent 30%
+                    ),
+                    linear-gradient(
+                            135deg,
+                            #f4f2ff,
+                            #f8f9fd 50%,
+                            #eef0fb
+                    );
+
+            overflow-x: hidden;
+        }
+
+        .login-page {
+            min-height: 100vh;
+
+            display: grid;
+
+            grid-template-columns:
+                    1.05fr 0.95fr;
+        }
+
+        .visual-side {
+            position: relative;
+
+            padding:
+                    55px 65px;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+
+            overflow: hidden;
+        }
+
+        .visual-side::before {
+            content: "";
+
+            position: absolute;
+
+            width: 540px;
+            height: 540px;
+
+            border-radius: 50%;
+
+            left: -180px;
+            bottom: -230px;
+
+            background:
+                    linear-gradient(
+                            135deg,
+                            rgba(109, 93, 252, 0.19),
+                            rgba(109, 93, 252, 0.03)
+                    );
+        }
+
+        .brand {
+            position: relative;
+
+            z-index: 2;
+
+            display: flex;
+            align-items: center;
+
+            gap: 13px;
+        }
+
+        .brand-icon {
+            width: 49px;
+            height: 49px;
+
+            border-radius: 15px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background:
+                    linear-gradient(
+                            135deg,
+                            #7868ff,
+                            #5745e3
+                    );
+
+            color: white;
+
+            font-weight: 900;
+
+            box-shadow:
+                    0 12px 28px
+                    rgba(109, 93, 252, 0.28);
+        }
+
+        .brand strong {
+            display: block;
+
+            font-size: 18px;
+        }
+
+        .brand small {
+            display: block;
+
+            color: var(--muted);
+
+            margin-top: 3px;
+        }
+
+        .hero-copy {
+            position: relative;
+
+            z-index: 2;
+
+            max-width: 600px;
+
+            margin:
+                    auto 0;
+        }
+
+        .eyebrow {
+            color: var(--primary);
+
+            font-size: 11px;
+
+            letter-spacing: 2px;
+
+            font-weight: 900;
+
+            margin-bottom: 18px;
+        }
+
+        .hero-copy h1 {
+            font-size:
+                    clamp(
+                            42px,
+                            5vw,
+                            67px
+                    );
+
+            line-height: 1.04;
+
+            letter-spacing:
+                    -2.8px;
+
+            margin-bottom: 23px;
+        }
+
+        .gradient-text {
+            background:
+                    linear-gradient(
+                            90deg,
+                            #6d5dfc,
+                            #9179ff
+                    );
+
+            -webkit-background-clip: text;
+
+            -webkit-text-fill-color:
+                    transparent;
+        }
+
+        .hero-copy p {
+            max-width: 510px;
+
+            color: var(--muted);
+
+            font-size: 16px;
+
+            line-height: 1.8;
+        }
+
+        .feature-row {
+            position: relative;
+
+            z-index: 2;
+
+            display: flex;
+
+            gap: 12px;
+
+            flex-wrap: wrap;
+        }
+
+        .feature-pill {
+            background:
+                    rgba(255, 255, 255, 0.72);
+
+            backdrop-filter:
+                    blur(12px);
+
+            border:
+                    1px solid
+                    rgba(255, 255, 255, 0.8);
+
+            box-shadow:
+                    0 10px 30px
+                    rgba(50, 48, 80, 0.06);
+
+            border-radius: 999px;
+
+            padding:
+                    10px 15px;
+
+            font-size: 12px;
+
+            color: #5f6372;
+        }
+
+        .form-side {
+            padding:
+                    40px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-card {
+            width: 100%;
+
+            max-width: 470px;
+
+            padding:
+                    45px 42px;
+
+            background:
+                    rgba(255, 255, 255, 0.88);
+
+            backdrop-filter:
+                    blur(25px);
+
+            border:
+                    1px solid
+                    rgba(255, 255, 255, 0.9);
+
+            border-radius: 26px;
+
+            box-shadow:
+                    0 30px 80px
+                    rgba(39, 36, 70, 0.12);
+        }
+
+        .card-icon {
+            width: 54px;
+            height: 54px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 17px;
+
+            margin-bottom: 23px;
+
+            background:
+                    linear-gradient(
+                            135deg,
+                            #6d5dfc,
+                            #8671ff
+                    );
+
+            color: white;
+
+            font-size: 22px;
+
+            box-shadow:
+                    0 12px 26px
+                    rgba(109, 93, 252, 0.25);
+        }
+
+        .small-label {
+            color: var(--primary);
+
+            font-size: 10px;
+
+            letter-spacing: 1.8px;
+
+            font-weight: 900;
+        }
+
+        .login-card h2 {
+            font-size: 30px;
+
+            margin:
+                    8px 0
+                    11px;
+
+            letter-spacing:
+                    -0.7px;
+        }
+
+        .description {
+            color: var(--muted);
+
+            line-height: 1.7;
+
+            font-size: 14px;
+
+            margin-bottom: 28px;
+        }
+
+        .google-button {
+            width: 100%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            gap: 12px;
+
+            padding: 14px 18px;
+
+            border-radius: 13px;
+
+            text-decoration: none;
+
+            color: var(--text);
+
+            font-weight: 700;
+
+            background: white;
+
+            border:
+                    1px solid #e5e6ed;
+
+            box-shadow:
+                    0 8px 22px
+                    rgba(30, 30, 40, 0.04);
+
+            transition: 0.2s ease;
+        }
+
+        .google-button:hover {
+            border-color:
+                    #bdb4ff;
+
+            transform:
+                    translateY(-2px);
+
+            box-shadow:
+                    0 13px 28px
+                    rgba(109, 93, 252, 0.12);
+        }
+
+        .google-logo {
+            width: 28px;
+            height: 28px;
+
+            border-radius: 8px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background:
+                    #f5f6f8;
+
+            color:
+                    #4285f4;
+
+            font-weight: 900;
+        }
+
+        .divider {
+            margin:
+                    26px 0;
+
+            height: 1px;
+
+            background:
+                    #ececf1;
+        }
+
+        .security-list {
+            display: grid;
+
+            gap: 14px;
+
+            color: var(--muted);
+
+            font-size: 13px;
+        }
+
+        .security-item {
+            display: flex;
+
+            align-items: center;
+
+            gap: 11px;
+        }
+
+        .security-icon {
+            width: 29px;
+            height: 29px;
+
+            border-radius: 9px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background:
+                    #efecff;
+
+            color:
+                    var(--primary);
+
+            font-weight: 900;
+        }
+
+        .success-message {
+            margin-bottom: 20px;
+
+            padding: 12px 14px;
+
+            border-radius: 11px;
+
+            background:
+                    #eaf8f1;
+
+            color:
+                    #1f8d62;
+
+            font-size: 13px;
+        }
+
+        .error-message {
+            margin-bottom: 20px;
+
+            padding: 12px 14px;
+
+            border-radius: 11px;
+
+            background:
+                    #fff0f0;
+
+            color:
+                    #c74b4b;
+
+            font-size: 13px;
+        }
+
+        .footer {
+            color: #9b9eaa;
+
+            font-size: 11px;
+
+            text-align: center;
+
+            margin-top: 24px;
+        }
+
+        @media (
+        max-width: 900px
+        ) {
+
+            .login-page {
+                grid-template-columns:
+                        1fr;
+            }
+
+            .visual-side {
+                min-height: 420px;
+
+                padding:
+                        35px 28px;
+            }
+
+            .hero-copy {
+                margin:
+                        60px 0;
+            }
+
+            .hero-copy h1 {
+                font-size: 45px;
+            }
+
+            .form-side {
+                padding:
+                        25px;
+            }
+        }
+
+        @media (
+        max-width: 520px
+        ) {
+
+            .login-card {
+                padding:
+                        34px 24px;
+            }
+
+            .visual-side {
+                min-height: 360px;
+            }
+
+            .hero-copy h1 {
+                font-size: 37px;
+            }
+
+            .feature-row {
+                display: none;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="login-page">
+
+    <section class="visual-side">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                LP
+            </div>
+
+            <div>
+
+                <strong>
+                    Leave Portal
+                </strong>
+
+                <small>
+                    Agile Oracles
+                </small>
+
+            </div>
+
+        </div>
+
+        <div class="hero-copy">
+
+            <div class="eyebrow">
+                SMART LEAVE MANAGEMENT
+            </div>
+
+            <h1>
+                Leave management,
+                <span class="gradient-text">
+                    made effortless.
+                </span>
+            </h1>
+
+            <p>
+                A secure employee leave platform powered by
+                intelligent document categorization,
+                role-based workflows and OCI Object Storage.
+            </p>
+
+        </div>
+
+        <div class="feature-row">
+
+            <div class="feature-pill">
+                OAuth 2.0 Security
+            </div>
+
+            <div class="feature-pill">
+                AI Categorization
+            </div>
+
+            <div class="feature-pill">
+                OCI Storage
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="form-side">
+
+        <div class="login-card">
+
+            <div class="card-icon">
+                ↗
+            </div>
+
+            <div class="small-label">
+                SECURE ACCESS
+            </div>
+
+            <h2>
+                Welcome back
+            </h2>
+
+            <p class="description">
+                Sign in with your Google account
+                to securely access your Leave Portal workspace.
+            </p>
+
+            <div class="success-message"
+                 th:if="${param.logout}">
+
+                You have been successfully signed out.
+
+            </div>
+
+            <div class="error-message"
+                 th:if="${param.error}">
+
+                Authentication failed.
+                Please try again.
+
+            </div>
+
+            <a href="/oauth2/authorization/google"
+               class="google-button">
+
+                <span class="google-logo">
+                    G
+                </span>
+
+                Continue with Google
+
+            </a>
+
+            <div class="divider">
+            </div>
+
+            <div class="security-list">
+
+                <div class="security-item">
+
+                    <span class="security-icon">
+                        ✓
+                    </span>
+
+                    Secure OAuth 2.0 authentication
+
+                </div>
+
+                <div class="security-item">
+
+                    <span class="security-icon">
+                        ✓
+                    </span>
+
+                    Role-based access control
+
+                </div>
+
+                <div class="security-item">
+
+                    <span class="security-icon">
+                        ✓
+                    </span>
+
+                    Secure OCI document storage
+
+                </div>
+
+            </div>
+
+            <div class="footer">
+                Leave Portal · Agile Oracles
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+</body>
+</html>
