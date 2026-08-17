@@ -1,6 +1,6 @@
 # Leave Portal Application
 
-A Spring Boot-based Leave Management System developed as part of the Agile Oracles project.
+A full-stack Leave Management System built with Spring Boot and integrated with Oracle Database, OCI Object Storage, Google OAuth 2.0, and AI-powered leave categorization using Gemini.
 
 The application allows employees to securely submit leave request documents, automatically categorize leave requests, store uploaded files in Oracle Cloud Infrastructure (OCI) Object Storage, persist leave metadata in Oracle Database, and allow authorized users to list and download stored documents.
 
