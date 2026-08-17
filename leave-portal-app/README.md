@@ -695,4 +695,4 @@ The application now demonstrates:
 
 ## Author
 
-Developed as part of the Agile Oracles Spring Boot Leave Portal project.
+Developed by Rima Ahmed as a full-stack Spring Boot application integrating Oracle Database, OCI Object Storage, OAuth 2.0, and AI-powered leave categorization.
